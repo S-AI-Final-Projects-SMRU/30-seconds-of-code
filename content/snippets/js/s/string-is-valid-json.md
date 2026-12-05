@@ -26,4 +26,8 @@ const isValidJSON = str => {
 isValidJSON('{"name":"Adam","age":20}'); // true
 isValidJSON('{"name":"Adam",age:"20"}'); // false
 isValidJSON(null); // true
+isValidJSON(''); // false
+isValidJSON(undefined); // false
 ```
+
+Note that `JSON.parse(null)` coerces `null` to `'null'` and parses it as the JSON value `null`, so `isValidJSON(null)` returns `true`. Boundary inputs such as an empty string `''` or `undefined` cause `JSON.parse()` to throw a `SyntaxError`, so `isValidJSON` catches the error and returns `false`.

@@ -1,0 +1,47 @@
+{
+  "task": "R52-T001",
+  "snippet": "content/snippets/js/s/string-is-valid-json.md",
+  "tool_versions": {
+    "python": "3.14.7",
+    "node": "v26.11.1",
+    "npm": "11.20.0"
+  },
+  "cases": [
+    {
+      "input": "'{\"name\":\"Adam\",\"age\":20}'",
+      "expression": "isValidJSON('{\"name\":\"Adam\",\"age\":20}')",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "input": "'{\"name\":\"Adam\",age:\"20\"}'",
+      "expression": "isValidJSON('{\"name\":\"Adam\",age:\"20\"}')",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "input": "null",
+      "expression": "isValidJSON(null)",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "input": "''",
+      "expression": "isValidJSON('')",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "input": "undefined",
+      "expression": "isValidJSON(undefined)",
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "negative_check": {
+    "expression": "isValidJSON('{\"name\":\"Adam\",\"age\":20}')",
+    "deliberate_wrong_expected": false,
+    "exit_code": 1,
+    "passed_as_expected": true
+  }
+}
