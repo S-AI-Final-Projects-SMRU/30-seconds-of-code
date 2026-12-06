@@ -1,0 +1,45 @@
+{
+  "task": "R52-T002",
+  "snippet": "content/snippets/js/s/string-starts-or-ends-with-substring.md",
+  "tool_versions": {
+    "python": "3.14.7",
+    "node": "v26.11.1",
+    "npm": "11.20.0"
+  },
+  "cases": [
+    {
+      "args": "'/>Lorem ipsum dolor sit amet', '<br />'",
+      "expression": "startsWithSubstring('/>Lorem ipsum dolor sit amet', '<br />')",
+      "expected": "/>",
+      "actual": "/>",
+      "is_undefined": false
+    },
+    {
+      "args": "'>Lorem ipsum', '<br />'",
+      "expression": "startsWithSubstring('>Lorem ipsum', '<br />')",
+      "expected": ">",
+      "actual": ">",
+      "is_undefined": false
+    },
+    {
+      "args": "'Lorem ipsum', '<br />'",
+      "expression": "startsWithSubstring('Lorem ipsum', '<br />')",
+      "expected": null,
+      "actual": null,
+      "is_undefined": true
+    },
+    {
+      "args": "'Lorem ipsum', ''",
+      "expression": "startsWithSubstring('Lorem ipsum', '')",
+      "expected": null,
+      "actual": null,
+      "is_undefined": true
+    }
+  ],
+  "negative_check": {
+    "expression": "startsWithSubstring('/>Lorem ipsum dolor sit amet', '<br />')",
+    "deliberate_wrong_expected": "'WRONG_VALUE'",
+    "exit_code": 1,
+    "passed_as_expected": true
+  }
+}

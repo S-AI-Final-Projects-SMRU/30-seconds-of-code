@@ -27,7 +27,12 @@ const startsWithSubstring = (text, word) => {
 };
 
 startsWithSubstring('/>Lorem ipsum dolor sit amet', '<br />'); // '/>'
+startsWithSubstring('>Lorem ipsum', '<br />'); // '>'
+startsWithSubstring('Lorem ipsum', '<br />'); // undefined
+startsWithSubstring('Lorem ipsum', ''); // undefined
 ```
+
+The loop runs while `i > 0` (`i` starts at `word.length`), so `word` must be non-empty to produce a match. At the smallest matching boundary (`i = 1`), `word.slice(-1)` checks the single-character suffix `'>'` against the start of `text`; if `word` is `''` or no non-empty suffix of `word` matches the start of `text`, the function returns `undefined`.
 
 ## Check if a string ends with a substring of another string
 
