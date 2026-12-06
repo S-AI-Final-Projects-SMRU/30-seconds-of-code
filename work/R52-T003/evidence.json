@@ -1,0 +1,60 @@
+{
+  "task": "R52-T003",
+  "snippet": "content/snippets/js/s/date-range-generator.md",
+  "tool_versions": {
+    "python": "3.14.7",
+    "node": "v26.11.1",
+    "npm": "11.20.0"
+  },
+  "cases": [
+    {
+      "name": "dateRange worked",
+      "expected": [
+        "2021-06-01",
+        "2021-06-02",
+        "2021-06-03"
+      ],
+      "actual": [
+        "2021-06-01",
+        "2021-06-02",
+        "2021-06-03"
+      ]
+    },
+    {
+      "name": "dateRange boundary (start === end)",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "name": "dateRangeArray worked",
+      "expected": [
+        "2021-06-01",
+        "2021-06-02",
+        "2021-06-03"
+      ],
+      "actual": [
+        "2021-06-01",
+        "2021-06-02",
+        "2021-06-03"
+      ]
+    },
+    {
+      "name": "dateRangeArray boundary (start === end)",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "name": "dateRange lazy first().value",
+      "expected": "2021-06-01",
+      "actual": "2021-06-01"
+    }
+  ],
+  "negative_check": {
+    "expression": "[...dateRange('2021-06-01', '2021-06-04')]",
+    "deliberate_wrong_expected": [
+      "2021-06-01"
+    ],
+    "exit_code": 1,
+    "passed_as_expected": true
+  }
+}
