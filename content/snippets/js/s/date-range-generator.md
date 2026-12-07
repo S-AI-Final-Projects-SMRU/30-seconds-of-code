@@ -31,4 +31,32 @@ const dateRange = function* (start, end, step = 1) {
 
 [...dateRange('2021-06-01','2021-06-04')];
 // [ 2021-06-01, 2021-06-02, 2021-06-03 ]
+[...dateRange('2021-06-01','2021-06-01')];
+// []
 ```
+
+Because the loop condition is `d < new Date(end)`, `end` is exclusive, so passing equal `start` and `end` dates yields an empty sequence `[]`.
+
+## Comparing with an eager array alternative
+
+Instead of a generator, you can build and return the full array eagerly:
+
+```js
+const dateRangeArray = (start, end, step = 1) => {
+  const dates = [];
+  for (
+    let d = new Date(start);
+    d < new Date(end);
+    d.setDate(d.getDate() + step)
+  )
+    dates.push(new Date(d));
+  return dates;
+};
+
+dateRangeArray('2021-06-01', '2021-06-04');
+// [ 2021-06-01, 2021-06-02, 2021-06-03 ]
+dateRangeArray('2021-06-01', '2021-06-01');
+// []
+```
+
+On `'2021-06-01'` to `'2021-06-04'`, both produce the same three `Date` objects. The difference is in intermediate representation and work: `dateRange` returns a lazy `Generator` that computes and yields one `Date` per `.next()` call, whereas `dateRangeArray` eagerly allocates an intermediate `dates` array and computes every `Date` up front even if the caller only reads the first item.
