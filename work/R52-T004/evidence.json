@@ -1,0 +1,129 @@
+{
+  "task": "R52-T004",
+  "snippet": "content/snippets/js/s/add-remove-multiple-event-listeners-single-element.md",
+  "tool_versions": {
+    "python": "3.14.7",
+    "node": "v26.11.1",
+    "npm": "11.20.0"
+  },
+  "cases": [
+    {
+      "name": "worked fixture (click + mousedown, ignore keydown)",
+      "expected": [
+        "hello!",
+        "hello!"
+      ],
+      "actual": [
+        "hello!",
+        "hello!"
+      ]
+    },
+    {
+      "name": "single event type",
+      "types": [
+        "click"
+      ],
+      "dispatch": [
+        "click",
+        "mousedown"
+      ],
+      "expected": [
+        "click"
+      ],
+      "actual": [
+        "click"
+      ]
+    },
+    {
+      "name": "three distinct event types",
+      "types": [
+        "click",
+        "mousedown",
+        "focus"
+      ],
+      "dispatch": [
+        "click",
+        "mousedown",
+        "focus",
+        "blur"
+      ],
+      "expected": [
+        "click",
+        "mousedown",
+        "focus"
+      ],
+      "actual": [
+        "click",
+        "mousedown",
+        "focus"
+      ]
+    },
+    {
+      "name": "duplicate event type deduplicated by EventTarget",
+      "types": [
+        "click",
+        "click"
+      ],
+      "dispatch": [
+        "click"
+      ],
+      "expected": [
+        "click"
+      ],
+      "actual": [
+        "click"
+      ]
+    },
+    {
+      "name": "once option fires only on first dispatch",
+      "types": [
+        "click"
+      ],
+      "dispatch": [
+        "click",
+        "click"
+      ],
+      "expected": [
+        "click"
+      ],
+      "actual": [
+        "click"
+      ]
+    },
+    {
+      "name": "capture boolean option",
+      "types": [
+        "keydown"
+      ],
+      "dispatch": [
+        "keydown",
+        "keyup"
+      ],
+      "expected": [
+        "keydown"
+      ],
+      "actual": [
+        "keydown"
+      ]
+    },
+    {
+      "name": "empty types boundary",
+      "types": [],
+      "dispatch": [
+        "click",
+        "mousedown",
+        "focus"
+      ],
+      "expected": [],
+      "actual": []
+    }
+  ],
+  "negative_check": {
+    "expression": "fixtureEl.dispatchEvent(new Event('click'))",
+    "deliberate_wrong_expected": [
+      "wrong"
+    ],
+    "exit_code": 1,
+    "passed_as_expected": true
+  }
+}

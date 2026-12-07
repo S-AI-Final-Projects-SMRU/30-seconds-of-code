@@ -41,7 +41,15 @@ addMultipleListeners(
   myListener
 );
 // Logs 'hello!' when the element is clicked or the mouse button is pressed
+addMultipleListeners(
+  document.querySelector('.my-element'),
+  [],
+  myListener
+);
+// Registers 0 listeners when `types` is empty
 ```
+
+**Invariant:** For an element `el`, event list `types`, and callback `listener`, `addMultipleListeners` calls `el.addEventListener(type, listener, options, useCapture)` once per entry in `types` without mutating `types` or wrapping `listener`. Every distinct event type in `types` invokes `listener` when dispatched on `el` (with `EventTarget` deduplicating identical `(type, listener, capture)` registrations), unlisted event types invoke `listener` zero times, and an empty `types` array `[]` registers zero listeners.
 
 ## Remove multiple event listeners from an element
 
