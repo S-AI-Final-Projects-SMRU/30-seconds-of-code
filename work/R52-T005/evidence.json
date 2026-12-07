@@ -1,0 +1,77 @@
+{
+  "task": "R52-T005",
+  "snippet": "content/snippets/js/s/heapsort.md",
+  "tool_versions": {
+    "python": "3.14.7",
+    "node": "v26.11.1",
+    "npm": "11.20.0"
+  },
+  "cases": [
+    {
+      "name": "worked example heapsort([6, 3, 4, 1])",
+      "expected": [
+        1,
+        3,
+        4,
+        6
+      ],
+      "actual": [
+        1,
+        3,
+        4,
+        6
+      ]
+    },
+    {
+      "name": "empty boundary heapsort([])",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "name": "input immutability",
+      "expected": [
+        6,
+        3,
+        4,
+        1
+      ],
+      "actual": [
+        6,
+        3,
+        4,
+        1
+      ]
+    },
+    {
+      "name": "repeatability",
+      "expected": [
+        1,
+        3,
+        4,
+        6
+      ],
+      "actual": [
+        1,
+        3,
+        4,
+        6
+      ]
+    },
+    {
+      "name": "no global i leak",
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "negative_check": {
+    "expression": "heapsort([6, 3, 4, 1])",
+    "deliberate_wrong_expected": [
+      1,
+      3,
+      6,
+      4
+    ],
+    "exit_code": 1,
+    "passed_as_expected": true
+  }
+}
