@@ -8,7 +8,8 @@
   },
   "cases": [
     {
-      "name": "worked fixture (click + mousedown, ignore keydown)",
+      "name": "worked published fixture (click + mousedown, ignore keydown)",
+      "addCallCount": 2,
       "expected": [
         "hello!",
         "hello!"
@@ -19,10 +20,17 @@
       ]
     },
     {
+      "name": "published empty-array call ([])",
+      "addCallCount": 0,
+      "expected": [],
+      "actual": []
+    },
+    {
       "name": "single event type",
       "types": [
         "click"
       ],
+      "addCallCount": 1,
       "dispatch": [
         "click",
         "mousedown"
@@ -41,6 +49,7 @@
         "mousedown",
         "focus"
       ],
+      "addCallCount": 3,
       "dispatch": [
         "click",
         "mousedown",
@@ -64,6 +73,7 @@
         "click",
         "click"
       ],
+      "addCallCount": 2,
       "dispatch": [
         "click"
       ],
@@ -79,6 +89,7 @@
       "types": [
         "click"
       ],
+      "addCallCount": 1,
       "dispatch": [
         "click",
         "click"
@@ -95,6 +106,7 @@
       "types": [
         "keydown"
       ],
+      "addCallCount": 1,
       "dispatch": [
         "keydown",
         "keyup"
@@ -109,6 +121,7 @@
     {
       "name": "empty types boundary",
       "types": [],
+      "addCallCount": 0,
       "dispatch": [
         "click",
         "mousedown",

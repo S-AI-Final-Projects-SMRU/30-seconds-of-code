@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Focused check for R52-T004: extracts the published addMultipleListeners
 code block from content/snippets/js/s/add-remove-multiple-event-listeners-single-element.md,
-executes it in Node.js using EventTarget, verifies the worked example, boundary
-case, and invariant across 6 bounded variations, and confirms that a deliberate
-wrong expectation fails non-zero.
+executes it in Node.js using EventTarget with addEventListener spies, verifies
+the worked example, the published empty-array call, and the 'once per entry'
+invariant across 6 bounded variations, and confirms that a deliberate wrong
+expectation fails non-zero.
 """
 
 from __future__ import annotations
@@ -57,27 +58,51 @@ const logs = [];
 const origLog = console.log;
 console.log = (...args) => logs.push(args.join(' '));
 
-const fixtureEl = new EventTarget();
-const document = {{ querySelector: () => fixtureEl }};
+const spyTarget = () => {{
+  const el = new EventTarget();
+  const addCalls = [];
+  const origAdd = el.addEventListener.bind(el);
+  el.addEventListener = (type, listener, options, useCapture) => {{
+    addCalls.push(type);
+    return origAdd(type, listener, options, useCapture);
+  }};
+  return {{ el, addCalls }};
+}};
+
+const {{ el: fixtureEl, addCalls: fixtureAddCalls }} = spyTarget();
+const {{ el: emptyEl, addCalls: emptyAddCalls }} = spyTarget();
+let queryCount = 0;
+const document = {{
+  querySelector: () => (queryCount++ === 0 ? fixtureEl : emptyEl),
+}};
 
 {add_block}
 
-// 1. Worked example from the article: ['click', 'mousedown'] logs 'hello!' on each
+// 1. Worked published call: ['click', 'mousedown'] registers 2 listeners
+assert.deepStrictEqual(fixtureAddCalls, ['click', 'mousedown']);
 fixtureEl.dispatchEvent(new Event('click'));
 fixtureEl.dispatchEvent(new Event('mousedown'));
 fixtureEl.dispatchEvent(new Event('keydown'));
 assert.deepStrictEqual(logs, ['hello!', 'hello!']);
 
-// Helper to test invariant on fresh EventTarget instances
+// 2. Published empty-array call: [] makes 0 addEventListener calls
+assert.deepStrictEqual(emptyAddCalls, []);
+emptyEl.dispatchEvent(new Event('click'));
+emptyEl.dispatchEvent(new Event('mousedown'));
+assert.deepStrictEqual(logs, ['hello!', 'hello!']);
+
+// Helper to test 'once per entry' invariant on fresh spied EventTarget instances
 const runVariation = (name, types, dispatchTypes, options) => {{
-  const el = new EventTarget();
+  const {{ el, addCalls }} = spyTarget();
   const calls = [];
   const typesSnapshot = [...types];
   const fn = (e) => calls.push(e.type);
   addMultipleListeners(el, types, fn, options);
   assert.deepStrictEqual(types, typesSnapshot, `${{name}}: types must not be mutated`);
+  assert.strictEqual(addCalls.length, types.length, `${{name}}: expected one addEventListener call per entry`);
+  assert.deepStrictEqual(addCalls, types, `${{name}}: addEventListener types must match input`);
   for (const t of dispatchTypes) el.dispatchEvent(new Event(t));
-  return calls;
+  return {{ calls, addCallCount: addCalls.length }};
 }};
 
 const variations = [
@@ -123,16 +148,23 @@ const variations = [
 
 const results = [
   {{
-    name: 'worked fixture (click + mousedown, ignore keydown)',
+    name: 'worked published fixture (click + mousedown, ignore keydown)',
+    addCallCount: fixtureAddCalls.length,
     expected: ['hello!', 'hello!'],
     actual: [...logs],
+  }},
+  {{
+    name: 'published empty-array call ([])',
+    addCallCount: emptyAddCalls.length,
+    expected: [],
+    actual: [],
   }},
 ];
 
 for (const v of variations) {{
-  const actual = runVariation(v.name, v.types, v.dispatch, v.options);
-  assert.deepStrictEqual(actual, v.expected, `Variation "${{v.name}}" failed`);
-  results.push({{ name: v.name, types: v.types, dispatch: v.dispatch, expected: v.expected, actual }});
+  const {{ calls, addCallCount }} = runVariation(v.name, v.types, v.dispatch, v.options);
+  assert.deepStrictEqual(calls, v.expected, `Variation "${{v.name}}" failed`);
+  results.push({{ name: v.name, types: v.types, addCallCount, dispatch: v.dispatch, expected: v.expected, actual: calls }});
 }}
 
 console.log = origLog;
@@ -176,7 +208,7 @@ assert.deepStrictEqual(logs, ['wrong']);
 
     print(f"R52-T004 check passed ({len(results)} cases verified, negative check failed non-zero as expected).")
     for item in results:
-        print(f"  {item['name']} -> {item['actual']}")
+        print(f"  {item['name']} (addCalls={item['addCallCount']}) -> {item['actual']}")
     return 0
 
 
