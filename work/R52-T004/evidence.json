@@ -1,0 +1,142 @@
+{
+  "task": "R52-T004",
+  "snippet": "content/snippets/js/s/add-remove-multiple-event-listeners-single-element.md",
+  "tool_versions": {
+    "python": "3.14.7",
+    "node": "v26.11.1",
+    "npm": "11.20.0"
+  },
+  "cases": [
+    {
+      "name": "worked published fixture (click + mousedown, ignore keydown)",
+      "addCallCount": 2,
+      "expected": [
+        "hello!",
+        "hello!"
+      ],
+      "actual": [
+        "hello!",
+        "hello!"
+      ]
+    },
+    {
+      "name": "published empty-array call ([])",
+      "addCallCount": 0,
+      "expected": [],
+      "actual": []
+    },
+    {
+      "name": "single event type",
+      "types": [
+        "click"
+      ],
+      "addCallCount": 1,
+      "dispatch": [
+        "click",
+        "mousedown"
+      ],
+      "expected": [
+        "click"
+      ],
+      "actual": [
+        "click"
+      ]
+    },
+    {
+      "name": "three distinct event types",
+      "types": [
+        "click",
+        "mousedown",
+        "focus"
+      ],
+      "addCallCount": 3,
+      "dispatch": [
+        "click",
+        "mousedown",
+        "focus",
+        "blur"
+      ],
+      "expected": [
+        "click",
+        "mousedown",
+        "focus"
+      ],
+      "actual": [
+        "click",
+        "mousedown",
+        "focus"
+      ]
+    },
+    {
+      "name": "duplicate event type deduplicated by EventTarget",
+      "types": [
+        "click",
+        "click"
+      ],
+      "addCallCount": 2,
+      "dispatch": [
+        "click"
+      ],
+      "expected": [
+        "click"
+      ],
+      "actual": [
+        "click"
+      ]
+    },
+    {
+      "name": "once option fires only on first dispatch",
+      "types": [
+        "click"
+      ],
+      "addCallCount": 1,
+      "dispatch": [
+        "click",
+        "click"
+      ],
+      "expected": [
+        "click"
+      ],
+      "actual": [
+        "click"
+      ]
+    },
+    {
+      "name": "capture boolean option",
+      "types": [
+        "keydown"
+      ],
+      "addCallCount": 1,
+      "dispatch": [
+        "keydown",
+        "keyup"
+      ],
+      "expected": [
+        "keydown"
+      ],
+      "actual": [
+        "keydown"
+      ]
+    },
+    {
+      "name": "empty types boundary",
+      "types": [],
+      "addCallCount": 0,
+      "dispatch": [
+        "click",
+        "mousedown",
+        "focus"
+      ],
+      "expected": [],
+      "actual": []
+    }
+  ],
+  "negative_check": {
+    "expression": "fixtureEl.dispatchEvent(new Event('click'))",
+    "deliberate_wrong_expected": [
+      "wrong"
+    ],
+    "exit_code": 1,
+    "passed_as_expected": true
+  }
+}
