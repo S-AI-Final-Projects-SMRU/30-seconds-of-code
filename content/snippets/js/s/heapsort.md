@@ -38,7 +38,7 @@ const heapsort = arr => {
   };
 
   for (let i = Math.floor(l / 2); i >= 0; i -= 1) heapify(a, i);
-  for (i = a.length - 1; i > 0; i--) {
+  for (let i = a.length - 1; i > 0; i--) {
     [a[0], a[i]] = [a[i], a[0]];
     l--;
     heapify(a, 0);
@@ -47,7 +47,10 @@ const heapsort = arr => {
 };
 
 heapsort([6, 3, 4, 1]); // [1, 3, 4, 6]
+heapsort([]); // []
 ```
+
+Using `let i` in the second `for` loop keeps the loop counter scoped locally instead of leaking `i` as hidden global state, and `[...arr]` clones `[6, 3, 4, 1]` so the original array remains unchanged. On the empty boundary `[]`, `l` is `0` and `heapsort([])` returns `[]`.
 
 ## Complexity
 
