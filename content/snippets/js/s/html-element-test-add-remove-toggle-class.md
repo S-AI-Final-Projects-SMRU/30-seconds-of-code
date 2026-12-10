@@ -16,10 +16,18 @@ Working with HTML elements in the browser often involves around **manipulating t
 To **check if an HTML element has a class**, you can use the `Element.classList` property and the `DOMTokenList.contains()` method.
 
 ```js
-const hasClass = (el, className) => el.classList.contains(className);
+const hasClass = (el, className) => {
+  // `el.classList` is a DOMTokenList of whole class tokens, not a raw string
+  const tokens = el.classList;
+  return tokens.contains(className);
+};
 
 hasClass(document.querySelector('p.special'), 'special'); // true
+hasClass(document.querySelector('p.special'), 'spec'); // false
+hasClass(document.querySelector('p'), 'special'); // false
 ```
+
+For `<p class="special">`, `el.classList` holds the token `['special']`, so `tokens.contains('special')` returns `true` while a partial name like `'spec'` returns `false`. On a `<p>` element with an empty `classList` (`[]`), checking `'special'` returns `false`.
 
 ## Add a class to HTML element
 

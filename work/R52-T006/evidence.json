@@ -1,0 +1,32 @@
+{
+  "task": "R52-T006",
+  "snippet": "content/snippets/js/s/html-element-test-add-remove-toggle-class.md",
+  "tool_versions": {
+    "python": "3.14.7",
+    "node": "v26.11.1",
+    "npm": "11.20.0"
+  },
+  "cases": [
+    {
+      "expression": "hasClass(document.querySelector('p.special'), 'special')",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "expression": "hasClass(document.querySelector('p.special'), 'spec')",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "expression": "hasClass(document.querySelector('p'), 'special')",
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "negative_check": {
+    "expression": "hasClass(document.querySelector('p.special'), 'special')",
+    "deliberate_wrong_expected": false,
+    "exit_code": 1,
+    "passed_as_expected": true
+  }
+}
