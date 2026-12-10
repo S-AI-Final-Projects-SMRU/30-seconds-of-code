@@ -21,6 +21,11 @@ helloWorldString.length; // 11
 byteSize(helloWorldString); // 11
 
 const emojisString = '😀';
-emojiString.length; // 2
+emojisString.length; // 2
 byteSize(emojisString); // 4
+
+byteSize(''); // 0
+byteSize(null); // 4
 ```
+
+`String.prototype.length` counts 16-bit UTF-16 code units, whereas `new Blob([str]).size` encodes the input as UTF-8 bytes, so `'😀'` has `length` `2` but `byteSize('😀')` is `4`, while `''` has `0` bytes. Because `new Blob([str])` converts non-string primitives to strings, `byteSize(null)` returns `4` (the byte length of `'null'`) rather than throwing or returning `0`.

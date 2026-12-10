@@ -1,0 +1,47 @@
+{
+  "task": "R52-T008",
+  "snippet": "content/snippets/js/s/byte-size.md",
+  "tool_versions": {
+    "python": "3.14.7",
+    "node": "v26.11.1",
+    "npm": "11.20.0"
+  },
+  "cases": [
+    {
+      "expression": "helloWorldString.length",
+      "expected": 11,
+      "actual": 11
+    },
+    {
+      "expression": "byteSize(helloWorldString)",
+      "expected": 11,
+      "actual": 11
+    },
+    {
+      "expression": "emojisString.length",
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "expression": "byteSize(emojisString)",
+      "expected": 4,
+      "actual": 4
+    },
+    {
+      "expression": "byteSize('')",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "expression": "byteSize(null)",
+      "expected": 4,
+      "actual": 4
+    }
+  ],
+  "negative_check": {
+    "expression": "helloWorldString.length",
+    "deliberate_wrong_expected": 12,
+    "exit_code": 1,
+    "passed_as_expected": true
+  }
+}
