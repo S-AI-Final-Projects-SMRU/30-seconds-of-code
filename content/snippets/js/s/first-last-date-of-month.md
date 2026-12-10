@@ -20,7 +20,10 @@ const firstDateOfMonth = (date = new Date()) =>
   new Date(date.getFullYear(), date.getMonth(), 1);
 
 firstDateOfMonth(new Date('2015-08-11')); // '2015-08-01'
+firstDateOfMonth(new Date('2015-01-01')); // '2015-01-01'
 ```
+
+For `new Date('2015-08-11')`, `date.getFullYear()` returns `2015` and `date.getMonth()` returns `7` (because months are zero-indexed in JavaScript). Calling `new Date(2015, 7, 1)` constructs the first day of August (`2015-08-01`). On the boundary input `new Date('2015-01-01')`, `getMonth()` is `0` and `new Date(2015, 0, 1)` returns `2015-01-01` unchanged.
 
 ## Get the last date of a month
 
