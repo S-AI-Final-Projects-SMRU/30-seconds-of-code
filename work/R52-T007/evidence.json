@@ -6,9 +6,9 @@
     "node": "v26.11.1",
     "npm": "11.20.0"
   },
-  "cases": [
+  "cases_default_tz": [
     {
-      "name": "worked fixture new Date('2015-08-11')",
+      "expression": "firstDateOfMonth(new Date('2015-08-11'))",
       "intermediate": {
         "year": 2015,
         "monthIndex": 7
@@ -17,7 +17,27 @@
       "actual": "2015-08-01"
     },
     {
-      "name": "boundary fixture new Date('2015-01-01')",
+      "expression": "firstDateOfMonth(new Date(2015, 0, 15))",
+      "intermediate": {
+        "year": 2015,
+        "monthIndex": 0
+      },
+      "expected": "2015-01-01",
+      "actual": "2015-01-01"
+    }
+  ],
+  "cases_america_new_york": [
+    {
+      "expression": "firstDateOfMonth(new Date('2015-08-11'))",
+      "intermediate": {
+        "year": 2015,
+        "monthIndex": 7
+      },
+      "expected": "2015-08-01",
+      "actual": "2015-08-01"
+    },
+    {
+      "expression": "firstDateOfMonth(new Date(2015, 0, 15))",
       "intermediate": {
         "year": 2015,
         "monthIndex": 0
