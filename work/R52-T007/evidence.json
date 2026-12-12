@@ -1,0 +1,55 @@
+{
+  "task": "R52-T007",
+  "snippet": "content/snippets/js/s/first-last-date-of-month.md",
+  "tool_versions": {
+    "python": "3.14.7",
+    "node": "v26.11.1",
+    "npm": "11.20.0"
+  },
+  "cases_default_tz": [
+    {
+      "expression": "firstDateOfMonth(new Date('2015-08-11'))",
+      "intermediate": {
+        "year": 2015,
+        "monthIndex": 7
+      },
+      "expected": "2015-08-01",
+      "actual": "2015-08-01"
+    },
+    {
+      "expression": "firstDateOfMonth(new Date(2015, 0, 15))",
+      "intermediate": {
+        "year": 2015,
+        "monthIndex": 0
+      },
+      "expected": "2015-01-01",
+      "actual": "2015-01-01"
+    }
+  ],
+  "cases_america_new_york": [
+    {
+      "expression": "firstDateOfMonth(new Date('2015-08-11'))",
+      "intermediate": {
+        "year": 2015,
+        "monthIndex": 7
+      },
+      "expected": "2015-08-01",
+      "actual": "2015-08-01"
+    },
+    {
+      "expression": "firstDateOfMonth(new Date(2015, 0, 15))",
+      "intermediate": {
+        "year": 2015,
+        "monthIndex": 0
+      },
+      "expected": "2015-01-01",
+      "actual": "2015-01-01"
+    }
+  ],
+  "negative_check": {
+    "expression": "firstDateOfMonth(new Date('2015-08-11'))",
+    "deliberate_wrong_expected": "2015-08-11",
+    "exit_code": 1,
+    "passed_as_expected": true
+  }
+}

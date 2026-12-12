@@ -20,7 +20,16 @@ const firstDateOfMonth = (date = new Date()) =>
   new Date(date.getFullYear(), date.getMonth(), 1);
 
 firstDateOfMonth(new Date('2015-08-11')); // '2015-08-01'
+firstDateOfMonth(new Date(2015, 0, 15)); // '2015-01-01'
 ```
+
+1. Input: `date` is `new Date('2015-08-11')`.
+2. `date.getFullYear()` returns `2015`.
+3. `date.getMonth()` returns `7` (months are zero-indexed in JavaScript, so August is `7`).
+4. `new Date(2015, 7, 1)` constructs a local `Date` for the first day of month `7`.
+5. Result: the `Date` for `2015-08-01` (comments above use `YYYY-MM-DD` shorthand for the returned `Date` object).
+
+On the boundary case `new Date(2015, 0, 15)`, constructing a local `Date` avoids UTC-to-local date shifting across timezones, and `new Date(2015, 0, 1)` returns the `Date` for `2015-01-01`.
 
 ## Get the last date of a month
 
