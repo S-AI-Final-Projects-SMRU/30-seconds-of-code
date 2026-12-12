@@ -16,9 +16,13 @@ Even though two different objects can have the **same properties with equal valu
 ```js
 const a = { name: 'John', age: 26 };
 const b = { name: 'John', age: 26 };
+const ref = a;
 
 a === b; // false
+a === ref; // true
 ```
+
+Strict equality (`===`) on objects is a fixed-cost `O(1)` time and `O(1)` space reference check: it compares object identities directly without reading properties or allocating copies. Because `a` and `b` are separate object literals, they occupy distinct allocations (`a === b` is `false`), whereas `ref = a` creates an alias to the same allocation with zero copy (`a === ref` is `true`).
 
 ## JSON.stringify
 
