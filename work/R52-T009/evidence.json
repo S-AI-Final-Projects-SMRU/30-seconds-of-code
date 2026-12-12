@@ -1,0 +1,37 @@
+{
+  "task": "R52-T009",
+  "snippet": "content/snippets/js/s/object-comparison.md",
+  "tool_versions": {
+    "python": "3.14.7",
+    "node": "v26.11.1",
+    "npm": "11.20.0"
+  },
+  "cases": [
+    {
+      "name": "a === b (separate allocations)",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "name": "a === ref (shared reference, zero copy)",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "name": "a.age after ref.age = 27",
+      "expected": 27,
+      "actual": 27
+    },
+    {
+      "name": "b.age remains independent",
+      "expected": 26,
+      "actual": 26
+    }
+  ],
+  "negative_check": {
+    "expression": "a === b",
+    "deliberate_wrong_expected": true,
+    "exit_code": 1,
+    "passed_as_expected": true
+  }
+}
