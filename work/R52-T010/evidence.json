@@ -1,0 +1,67 @@
+{
+  "task": "R52-T010",
+  "snippet": "content/snippets/js/s/collection-is-empty.md",
+  "tool_versions": {
+    "python": "3.14.7",
+    "node": "v26.11.1",
+    "npm": "11.20.0"
+  },
+  "cases": [
+    {
+      "expression": "isEmpty([])",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "expression": "isEmpty([1, 2])",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "expression": "isEmpty({})",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "expression": "isEmpty({ a: 1, b: 2 })",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "expression": "isEmpty('')",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "expression": "isEmpty('text')",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "expression": "isEmpty(null)",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "expression": "isEmpty(undefined)",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "expression": "isEmpty(' ')",
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "mutant_check": {
+    "mutation": "!Object.keys(val).length -> Object.keys(val).length",
+    "exit_code": 1,
+    "killed_as_expected": true
+  },
+  "negative_check": {
+    "expression": "isEmpty([])",
+    "deliberate_wrong_expected": false,
+    "exit_code": 1,
+    "passed_as_expected": true
+  }
+}
