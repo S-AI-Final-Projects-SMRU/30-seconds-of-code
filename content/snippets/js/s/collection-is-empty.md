@@ -27,4 +27,7 @@ isEmpty('');              // true
 isEmpty('text');          // false
 isEmpty(null);            // true
 isEmpty(undefined);       // true
+isEmpty(' ');             // false
 ```
+
+The `val === null || val === undefined` guard short-circuits before `Object.keys(val)` runs, preventing a `TypeError` on `null` or `undefined`. On the whitespace boundary `' '`, `Object.keys(' ')` returns `['0']` (length `1`), so `!Object.keys(' ').length` evaluates to `false`.
